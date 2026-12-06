@@ -1,0 +1,33 @@
+-- Задание 2. Электронная библиотека. Вариант 42434, student_08.
+
+-- 1
+-- UPPER и LIKE воспроизводят регистронезависимый поиск автора в Django.
+SELECT b.id, b.title
+FROM library.books AS b
+WHERE b.author IN (
+    SELECT author
+    FROM library.books
+    WHERE UPPER(author) LIKE UPPER('%Карамзин%')
+)
+ORDER BY b.id ASC;
+
+-- 2
+SELECT b.id, b.title, b.publication_year
+FROM library.books AS b
+ORDER BY b.publication_year DESC, b.id ASC
+LIMIT 5;
+
+-- 3
+-- LEFT JOIN сохраняет книгу даже при отсутствии строки об экземплярах.
+SELECT b.id, b.title, c.available_copies
+FROM library.books AS b
+LEFT JOIN library.copies AS c ON c.book_id = b.id
+WHERE b.genre = 'поэма'
+ORDER BY b.id ASC;
+
+-- 4
+SELECT COUNT(*) AS available_book_titles
+FROM library.books AS b
+JOIN library.copies AS c ON c.book_id = b.id
+WHERE c.available_copies > 0;
+
