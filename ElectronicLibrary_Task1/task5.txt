@@ -1,0 +1,4 @@
+-- Вариант 42434. Личная подборка «Рекомендую».
+INSERT INTO book_selection (book_id)
+VALUES (1), (2), (3)
+ON CONFLICT (book_id) DO NOTHING;
