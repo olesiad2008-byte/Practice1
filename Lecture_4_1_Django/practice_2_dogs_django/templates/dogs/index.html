@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<header>
+  <h1>Галерея пород собак</h1>
+  <p>Выберите породы из списка и получите случайную фотографию каждой.</p>
+</header>
+
+<div class="columns">
+  <section class="panel">
+    <h2>Выбор пород</h2>
+    <form method="post" action="{% url 'dogs:index' %}">
+      {% csrf_token %}
+      {{ form.breeds.label_tag }}
+      {{ form.breeds }}
+      <p class="hint">Для разновидностей используйте запись из списка, например hound/afghan.</p>
+      {{ form.breeds.errors }}
+      <button type="submit">Показать фотографии</button>
+    </form>
+    {% if errors %}
+      <ul class="errorlist" role="alert">
+        {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+
+  <section class="panel catalog">
+    <h2>Доступные породы</h2>
+    {% if breeds %}
+      <ol>
+        {% for number, name in breeds %}<li value="{{ number }}">{{ name }}</li>{% endfor %}
+      </ol>
+    {% else %}
+      <p>Список пока недоступен.</p>
+    {% endif %}
+  </section>
+</div>
+
+{% if images %}
+<section>
+  <h2>Фотографии</h2>
+  <div class="gallery">
+    {% for image in images %}
+      <figure>
+        <img src="{{ image.url }}" alt="Собака породы {{ image.name }}" loading="lazy">
+        <figcaption>{{ image.name }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
